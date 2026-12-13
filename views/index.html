@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarsAlert - Vehicle Registration</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
     <!-- Navbar with search -->
@@ -15,73 +17,36 @@
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {{> hero}}
-        
-        {{> anunciosDestacados}}
+
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </div>
 
         <!-- Pagination -->
-        {{#pagination.hasMultiplePages}}
-        <nav aria-label="Pagination" class="mt-6 mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 pt-5">
-            <p class="text-sm text-slate-600">
-                Page <span class="font-semibold text-slate-900">{{pagination.currentPage}}</span> of
-                <span class="font-semibold text-slate-900">{{pagination.totalPages}}</span>
-                <span class="text-slate-400">({{pagination.totalCars}} vehicles)</span>
-            </p>
+        {{>pagination}}}
 
-            <div class="inline-flex items-center gap-2">
-                {{#pagination.hasPrev}}
-                <a
-                    href="/?page={{pagination.prevPage}}"
-                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors"
-                >
-                    &larr; Previous
-                </a>
-                {{/pagination.hasPrev}}
-                {{^pagination.hasPrev}}
-                <span
-                    aria-disabled="true"
-                    class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-400 cursor-not-allowed select-none"
-                >
-                    &larr; Previous
-                </span>
-                {{/pagination.hasPrev}}
-
-                {{#pagination.hasNext}}
-                <a
-                    href="/?page={{pagination.nextPage}}"
-                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors"
-                >
-                    Next &rarr;
-                </a>
-                {{/pagination.hasNext}}
-                {{^pagination.hasNext}}
-                <span
-                    aria-disabled="true"
-                    class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-400 cursor-not-allowed select-none"
-                >
-                    Next &rarr;
-                </span>
-                {{/pagination.hasNext}}
-            </div>
-        </nav>
-        {{/pagination.hasMultiplePages}}
-        
         <div class="mb-8" id="registro">
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Welcome to the custom vehicle alert creator</h1>
-            <p class="mt-1 text-sm text-slate-600">Set up your vehicle parameters to receive alerts as soon as a matching listing appears.</p>
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Welcome to the custom vehicle alert creator
+            </h1>
+            <p class="mt-1 text-sm text-slate-600">Set up your vehicle parameters to receive alerts as soon as a
+                matching listing appears.</p>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
-            <h2 class="text-xl font-semibold text-slate-900 pb-4 mb-6 border-b border-slate-100">Vehicle Registration</h2>
+            <h2 class="text-xl font-semibold text-slate-900 pb-4 mb-6 border-b border-slate-100">Vehicle Registration
+            </h2>
             {{> form}}
-            
+
         </div>
 
         {{> faq}}
+        {{>spinner}}
     </main>
 
     <!-- Footer -->
     {{> footer}}
     <script src="/app.js"></script>
+    <script src="/pages.js"></script>
 
 </body>
+
 </html>

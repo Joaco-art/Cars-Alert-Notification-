@@ -1,0 +1,21 @@
+<div id="pagination"
+             aria-label="Pagination"
+             class="mt-6 mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 pt-5">
+            <p class="text-sm text-slate-600">
+                Page <span id="current-page" class="font-semibold text-slate-900">1</span> of
+                <span id="total-pages" class="font-semibold text-slate-900">1</span>
+                <span id="total-cars" class="text-slate-400">(0 vehicles)</span>
+            </p>
+
+            <div class="inline-flex items-center gap-2">
+                <button id="btn-prev" type="button" onclick="showPrevPage()"
+                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed disabled:pointer-events-none">
+                    &larr; Previous
+                </button>
+
+                <button id="btn-next" type="button" onclick="showNextPage()"
+                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed disabled:pointer-events-none">
+                    Next &rarr;
+                </button>
+            </div>
+        </div>
