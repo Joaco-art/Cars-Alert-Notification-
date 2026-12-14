@@ -3,6 +3,7 @@ const router = express.Router();
 import * as alertCars from './alerts.js';
 import * as search from './search.js';
 import { carsCollection } from './db.js';
+import { renderPoliticaHtml } from "./rgpd/render.js";
 
 const PAGE_SIZE = 3;
 
@@ -36,5 +37,7 @@ router.get('/api/cars', async (req, res) => {
 
 router.post('/carAlert', alertCars.setAlert);
 router.get('/search', search.getSearch);
+
+router.get("/rgpd",  renderPoliticaHtml);
 
 export default router;
